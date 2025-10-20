@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Транспортная задача - Метод северо-западного угла</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Решение транспортных задач</h1>
+            <p>Метод северо-западного угла</p>
+        </header>
+
+        <div class="input-section">
+            <div class="dimensions">
+                <div class="dimension-group">
+                    <label>Количество поставщиков</label>
+                    <input type="number" id="suppliersCount" value="3" min="1" max="10" onchange="updateDimensions()">
+                </div>
+                <div class="dimension-group">
+                    <label>Количество потребителей</label>
+                    <input type="number" id="consumersCount" value="3" min="1" max="10" onchange="updateDimensions()">
+                </div>
+            </div>
+
+            <div class="balance-info">
+                <h3>Баланс системы</h3>
+                <div id="balanceStatus" class="balance-status">
+                    Введите данные для проверки баланса
+                </div>
+            </div>
+
+            <div class="input-grid">
+                <div class="supply-section">
+                    <h3>Запасы (поставщики)</h3>
+                    <div id="supplyInputs" class="input-group">
+                        <input type="number" class="supply-input" value="10">
+                        <input type="number" class="supply-input" value="20">
+                        <input type="number" class="supply-input" value="30">
+                    </div>
+                </div>
+
+                <div class="demand-section">
+                    <h3>Потребности (потребители)</h3>
+                    <div id="demandInputs" class="input-group">
+                        <input type="number" class="demand-input" value="20">
+                        <input type="number" class="demand-input" value="30">
+                        <input type="number" class="demand-input" value="40">
+                    </div>
+                </div>
+            </div>
+
+            <div class="costs-section">
+                <h3>Матрица стоимости</h3>
+                <div id="costsMatrix" class="costs-matrix">
+                    <!-- Матрица будет сгенерирована автоматически -->
+                </div>
+            </div>
+
+            <div class="control-buttons">
+                <button onclick="checkBalance()" class="btn btn-info">Проверить баланс</button>
+                <button onclick="solveProblem()" class="btn btn-primary">Решить задачу</button>
+                <button onclick="generateRandom()" class="btn btn-secondary">Случайные данные</button>
+            </div>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Результаты решения</h2>
+            
+            <div id="originalProblem" class="problem-section"></div>
+            <div id="balanceInfo" class="balance-result"></div>
+            <div id="fictitiousInfo" class="fictitious-info"></div>
+            
+            <div class="solution-section">
+                <h3>Опорный план:</h3>
+                <div id="solutionTable" class="solution-table"></div>
+                
+                <div class="total-cost">
+                    <h3>Значение целевой функции min f(x) = <span id="totalCost">0</span> у.е.</h3>
+                </div>
+            </div>
+
+            <div class="animation-section">
+                <h3>Анимация решения</h3>
+                <div class="animation-controls">
+                    <button onclick="startAnimation()" class="btn btn-success">▶ Запустить анимацию</button>
+                    <button onclick="stopAnimation()" class="btn btn-warning">⏸ Остановить</button>
+                    <button onclick="previousStep()" class="btn btn-info">⏮ Назад</button>
+                    <button onclick="nextStep()" class="btn btn-info">⏭ Вперед</button>
+                    <button onclick="resetAnimation()" class="btn btn-secondary">↺ Сбросить</button>
+                </div>
+                
+                <div class="animation-info">
+                    <p>Шаг: <span id="currentStep">0</span> из <span id="totalSteps">0</span></p>
+                    <p id="currentAction">Текущее действие: -</p>
+                </div>
+                
+                <div id="animationTable" class="animation-table">
+                    <!-- Анимация будет отображаться здесь -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
